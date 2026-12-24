@@ -1,2 +1,5 @@
-# codeaibc-moiz12-sterling-ledger-accounting
-Sterling Ledger Accounting by Moiz Ur Rehman
+# Sterling Ledger Accounting
+
+Built by **Moiz Ur Rehman** with CodeAIBC Studio.
+
+Live website: https://codeaibc.commandercity.org/moiz12/sterling-ledger-accounting/

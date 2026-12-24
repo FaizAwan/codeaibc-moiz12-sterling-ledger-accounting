@@ -1,0 +1,1049 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Sterling Ledger — Accounting Firm</title>
+<meta name="description" content="Sterling Ledger is an accounting firm for growing businesses: bookkeeping, tax planning, payroll, audit and CFO advisory — every number in its place.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#eef1ee; --paper2:#e4eae5; --surface:#fbfcfa; --surface2:#ffffff;
+  --ink:#0c1f2e; --ink2:#33505f; --muted:#5d7268;
+  --emerald:#0b7a55; --emerald-d:#075c3f; --brass:#b0823c; --brass-l:#d9b878;
+  --line:#cfd9d1; --line2:#b9c8bd;
+  --rail:#0c1f2e; --rail-text:#dbe7dd; --rail-muted:#8fa8a0;
+  --shadow:0 24px 60px rgba(12,31,46,.16);
+  --radius:18px;
+  color-scheme:light dark;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --paper:#08131c; --paper2:#0b1b27; --surface:#0e202f; --surface2:#122839;
+    --ink:#e9f0ea; --ink2:#b9cdc2; --muted:#8fa8a0;
+    --emerald:#2fbf8f; --emerald-d:#2fbf8f; --brass:#d9b878; --brass-l:#e8cd97;
+    --line:#1e3648; --line2:#2a475e;
+    --rail:#050e16; --rail-text:#dbe7dd; --rail-muted:#7d968c;
+    --shadow:0 24px 60px rgba(0,0,0,.5);
+  }
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Archivo",system-ui,sans-serif;background:var(--paper);color:var(--ink);
+  line-height:1.6;overflow-x:hidden;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+::selection{background:var(--emerald);color:#fff}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.mono{font-family:"IBM Plex Mono",monospace}
+.serif{font-family:"Playfair Display",Georgia,serif}
+
+/* ---------- Left ledger rail (desktop) ---------- */
+.rail{
+  position:fixed;inset:0 auto 0 0;width:248px;z-index:60;
+  background:var(--rail);color:var(--rail-text);
+  display:flex;flex-direction:column;padding:34px 30px 28px;
+  border-right:1px solid rgba(255,255,255,.08);
+}
+.rail::after{content:"";position:absolute;top:0;right:14px;bottom:0;width:1px;background:rgba(217,184,120,.35)}
+.brand{display:flex;align-items:center;gap:13px}
+.brand-mark{
+  width:46px;height:46px;flex:0 0 46px;border:1.5px solid var(--brass-l);border-radius:50%;
+  display:grid;place-items:center;font-family:"Playfair Display",serif;font-weight:800;font-size:1.25rem;color:var(--brass-l);
+}
+.brand-name{font-family:"Playfair Display",serif;font-size:1.22rem;font-weight:700;line-height:1.15}
+.brand-name small{display:block;font-family:"IBM Plex Mono",monospace;font-size:.6rem;letter-spacing:.32em;color:var(--rail-muted);margin-top:3px}
+.rail nav{margin-top:52px;display:flex;flex-direction:column}
+.rail nav a{
+  display:flex;align-items:baseline;gap:12px;padding:12px 2px;min-height:44px;
+  border-bottom:1px dashed rgba(255,255,255,.12);font-weight:600;font-size:.98rem;
+  transition:padding-left .3s,color .3s;
+}
+.rail nav a .no{font-family:"IBM Plex Mono",monospace;font-size:.68rem;color:var(--brass-l)}
+.rail nav a:hover,.rail nav a.active{color:#fff;padding-left:10px}
+.rail-foot{margin-top:auto}
+.rail-foot .lbl{font-family:"IBM Plex Mono",monospace;font-size:.62rem;letter-spacing:.3em;color:var(--rail-muted)}
+.rail-foot a{display:block;padding:6px 0;min-height:36px;font-weight:700;color:#fff}
+.rail-foot p{font-size:.85rem;color:var(--rail-muted);line-height:1.5}
+.rail-cta{
+  margin-top:18px;display:block;text-align:center;background:var(--emerald);color:#fff!important;
+  padding:14px;border-radius:12px;font-weight:800;transition:background .3s,transform .3s;
+}
+.rail-cta:hover{background:var(--emerald-d);transform:translateY(-2px)}
+
+/* Mobile top bar */
+.topbar{display:none}
+.main{margin-left:248px;overflow-x:clip}
+
+/* ---------- Hero: open ledger ---------- */
+.hero{
+  position:relative;padding:72px 56px 64px;overflow:hidden;
+  background:
+    linear-gradient(var(--line) 1px,transparent 1px),
+    linear-gradient(90deg,var(--line) 1px,transparent 1px),
+    var(--paper);
+  background-size:44px 44px,44px 44px,auto;
+}
+.hero::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(720px 460px at 82% 8%,rgba(11,122,85,.16),transparent 65%),
+             linear-gradient(180deg,transparent 55%,var(--paper) 98%);
+}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:center;max-width:1240px;margin:0 auto}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:10px;font-family:"IBM Plex Mono",monospace;
+  font-size:.7rem;letter-spacing:.28em;color:var(--emerald-d);font-weight:600;
+  border:1px solid var(--line2);background:var(--surface);padding:8px 14px;border-radius:999px;
+}
+.eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--emerald);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(11,122,85,.45)}50%{box-shadow:0 0 0 7px rgba(11,122,85,0)}}
+.hero h1{
+  font-family:"Playfair Display",serif;font-weight:800;line-height:1.04;
+  font-size:clamp(2.7rem,5.2vw,4.6rem);margin:26px 0 20px;letter-spacing:-.01em;
+}
+.hero h1 em{font-style:italic;color:var(--emerald-d);position:relative;white-space:nowrap}
+.hero h1 em::after{
+  content:"";position:absolute;left:0;right:0;bottom:.06em;height:.14em;
+  background:var(--brass-l);opacity:.55;z-index:-1;transform-origin:left;animation:underline 1.2s .7s cubic-bezier(.7,0,.2,1) both;
+}
+@keyframes underline{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.hero .lede{font-size:1.13rem;color:var(--ink2);max-width:34rem}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:14px;margin:32px 0 44px}
+.btn{
+  display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:14px 26px;border-radius:13px;
+  font-weight:800;border:1.5px solid var(--ink);transition:transform .25s,background .25s,color .25s,box-shadow .25s;
+}
+.btn-solid{background:var(--ink);color:var(--paper)}
+.btn-solid:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(12,31,46,.25)}
+.btn-ghost{background:transparent;color:var(--ink)}
+.btn-ghost:hover{background:var(--surface);transform:translateY(-3px)}
+.btn-green{background:var(--emerald);border-color:var(--emerald);color:#fff}
+.btn-green:hover{background:var(--emerald-d);transform:translateY(-3px);box-shadow:0 14px 28px rgba(11,122,85,.3)}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--ink);max-width:560px}
+.hero-stats div{padding:16px 18px 0 0}
+.hero-stats b{font-family:"IBM Plex Mono",monospace;font-size:1.65rem;font-weight:600;display:block;line-height:1.1}
+.hero-stats div>span{font-size:.82rem;color:var(--muted);font-weight:600}
+
+/* Ledger card */
+.ledger-wrap{position:relative;perspective:1200px}
+.ledger{
+  position:relative;background:var(--surface2);border:1px solid var(--line2);border-radius:6px;
+  box-shadow:var(--shadow);padding:28px 30px 24px;transform:rotate(1.4deg);
+  transition:transform .6s cubic-bezier(.2,.8,.2,1);
+}
+.ledger-wrap:hover .ledger{transform:rotate(0) translateY(-6px)}
+.ledger::before{content:"";position:absolute;top:0;bottom:0;left:52px;width:1px;background:rgba(176,130,60,.5)}
+.ledger-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:2px solid var(--ink);padding-bottom:12px;margin-bottom:6px}
+.ledger-head h2{font-family:"Playfair Display",serif;font-size:1.3rem}
+.ledger-head span{font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.18em;color:var(--muted)}
+.lrow{
+  display:grid;grid-template-columns:1fr auto auto;gap:16px;align-items:baseline;
+  padding:10px 0 10px 34px;border-bottom:1px dashed var(--line);
+  font-size:.95rem;opacity:0;animation:rowIn .6s cubic-bezier(.2,.8,.2,1) forwards;
+}
+.lrow .amt{font-family:"IBM Plex Mono",monospace;font-weight:600;min-width:92px;text-align:right}
+.lrow .tag{font-family:"IBM Plex Mono",monospace;font-size:.62rem;letter-spacing:.14em;padding:3px 8px;border-radius:99px}
+.tag-cr{background:rgba(11,122,85,.14);color:var(--emerald-d)}
+.tag-dr{background:rgba(176,130,60,.18);color:var(--brass)}
+@keyframes rowIn{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
+.chart-box{margin:18px 0 4px 34px}
+.chart-box svg{width:100%;height:auto;display:block}
+.chart-line{stroke-dasharray:640;stroke-dashoffset:640;animation:draw 2.2s .5s ease forwards}
+.chart-area{opacity:0;animation:fadeIn 1s 1.6s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fadeIn{to{opacity:1}}
+.ledger-total{
+  display:flex;justify-content:space-between;align-items:baseline;gap:12px;
+  border-top:3px double var(--ink);margin-top:14px;padding:14px 0 2px 34px;
+}
+.ledger-total span{font-family:"IBM Plex Mono",monospace;font-size:.7rem;letter-spacing:.2em;color:var(--muted)}
+.ledger-total b{font-family:"IBM Plex Mono",monospace;font-size:1.9rem;font-weight:600;color:var(--emerald-d)}
+.stamp{
+  position:absolute;right:-14px;bottom:64px;width:118px;height:118px;border-radius:50%;
+  border:2.5px solid var(--emerald);color:var(--emerald-d);display:grid;place-items:center;text-align:center;
+  font-family:"IBM Plex Mono",monospace;font-size:.66rem;font-weight:600;letter-spacing:.16em;line-height:1.5;
+  background:color-mix(in srgb,var(--surface2) 82%,transparent);backdrop-filter:blur(2px);
+  transform:rotate(-14deg);animation:stampIn .5s 1.3s cubic-bezier(.2,2.2,.4,1) both;z-index:3;
+}
+.stamp::after{content:"";position:absolute;inset:6px;border:1px dashed var(--emerald);border-radius:50%}
+@keyframes stampIn{from{opacity:0;transform:rotate(-14deg) scale(2.1)}to{opacity:1;transform:rotate(-14deg) scale(1)}}
+
+/* ---------- Ticker ---------- */
+.ticker{background:var(--ink);color:var(--paper);overflow:hidden;padding:15px 0;transform:rotate(-.6deg) scale(1.02)}
+.ticker-track{display:flex;gap:0;width:max-content;animation:tick 30s linear infinite}
+.ticker:hover .ticker-track{animation-play-state:paused}
+.ticker span{font-family:"IBM Plex Mono",monospace;font-size:.82rem;letter-spacing:.22em;padding:0 26px;white-space:nowrap}
+.ticker b{color:var(--brass-l);font-weight:600}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* ---------- Sections ---------- */
+section{padding:88px 56px}
+.wrap{max-width:1240px;margin:0 auto}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:28px;margin-bottom:46px;flex-wrap:wrap}
+.sec-head .no{font-family:"IBM Plex Mono",monospace;color:var(--brass);font-size:.78rem;letter-spacing:.3em;font-weight:600}
+.sec-head h2{font-family:"Playfair Display",serif;font-size:clamp(2rem,3.6vw,3rem);font-weight:800;line-height:1.12;margin-top:10px}
+.sec-head h2 em{font-style:italic;color:var(--emerald-d)}
+.sec-head p{color:var(--ink2);max-width:26rem}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* Services as ledger rows */
+.svc-list{border-top:2px solid var(--ink)}
+.svc{border-bottom:1px solid var(--line2)}
+.svc-btn{
+  width:100%;display:grid;grid-template-columns:96px 1fr auto 44px;gap:20px;align-items:center;
+  background:none;border:0;text-align:left;padding:24px 10px;min-height:64px;position:relative;overflow:hidden;
+}
+.svc-btn::before{content:"";position:absolute;inset:0;background:var(--ink);transform:scaleY(0);transform-origin:bottom;transition:transform .45s cubic-bezier(.7,0,.2,1)}
+.svc-btn>*{position:relative;z-index:1;transition:color .35s}
+.svc-btn:hover::before,.svc.open .svc-btn::before{transform:scaleY(1)}
+.svc-btn:hover,.svc.open .svc-btn{color:var(--paper)}
+.svc-code{font-family:"IBM Plex Mono",monospace;font-size:.8rem;color:var(--brass);font-weight:600}
+.svc-name{font-family:"Playfair Display",serif;font-size:clamp(1.25rem,2.4vw,1.7rem);font-weight:700}
+.svc-price{font-family:"IBM Plex Mono",monospace;font-size:.85rem;white-space:nowrap}
+.svc-plus{width:38px;height:38px;border:1.5px solid currentColor;border-radius:50%;display:grid;place-items:center;font-size:1.2rem;transition:transform .4s}
+.svc.open .svc-plus{transform:rotate(45deg)}
+.svc-body{max-height:0;overflow:hidden;transition:max-height .55s cubic-bezier(.7,0,.2,1)}
+.svc-inner{display:grid;grid-template-columns:96px 1fr 1fr;gap:20px;padding:6px 10px 30px}
+.svc-inner p{color:var(--ink2)}
+.svc-inner ul{list-style:none}
+.svc-inner li{padding:5px 0 5px 26px;position:relative;font-weight:600;font-size:.95rem}
+.svc-inner li::before{content:"✓";position:absolute;left:0;color:var(--emerald);font-weight:800}
+
+/* Calculator */
+.calc-sec{background:var(--ink);color:#e9f0ea;position:relative;overflow:hidden}
+.calc-sec::before{
+  content:"Σ";position:absolute;right:-30px;top:-90px;font-family:"Playfair Display",serif;
+  font-size:26rem;line-height:1;color:rgba(255,255,255,.045);pointer-events:none;
+}
+.calc-sec .sec-head h2 em{color:var(--brass-l)}
+.calc-sec .sec-head p{color:#a9bfb4}
+.calc-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;position:relative}
+.calc-field{margin-bottom:34px}
+.calc-field label{display:flex;justify-content:space-between;align-items:baseline;gap:14px;font-weight:700;margin-bottom:14px}
+.calc-field label output{font-family:"IBM Plex Mono",monospace;font-size:1.35rem;color:var(--brass-l);font-weight:600}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:99px;background:linear-gradient(90deg,var(--emerald) var(--fill,50%),rgba(255,255,255,.18) var(--fill,50%))}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;width:30px;height:30px;border-radius:50%;margin-top:-12px;
+  background:var(--brass-l);border:4px solid var(--ink);box-shadow:0 0 0 2px var(--brass-l);transition:transform .2s;
+}
+input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.15)}
+input[type=range]::-moz-range-track{height:6px;border-radius:99px;background:rgba(255,255,255,.18)}
+input[type=range]::-moz-range-progress{height:6px;border-radius:99px;background:var(--emerald)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--brass-l);border:4px solid var(--ink)}
+.rate-row{display:flex;gap:10px;flex-wrap:wrap}
+.rate-btn{
+  min-height:48px;padding:12px 22px;border-radius:12px;border:1.5px solid rgba(255,255,255,.3);
+  background:transparent;color:#e9f0ea;font-family:"IBM Plex Mono",monospace;font-weight:600;transition:all .25s;
+}
+.rate-btn:hover{border-color:var(--brass-l)}
+.rate-btn.sel{background:var(--brass-l);border-color:var(--brass-l);color:#0c1f2e}
+.calc-out{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:var(--radius);padding:32px}
+.calc-out h3{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.28em;color:#a9bfb4;margin-bottom:20px}
+.out-row{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:13px 0;border-bottom:1px dashed rgba(255,255,255,.16)}
+.out-row span{color:#c4d6cb;font-weight:600}
+.out-row b{font-family:"IBM Plex Mono",monospace;font-size:1.25rem;font-weight:600;white-space:nowrap}
+.out-row.grand{border-bottom:0;border-top:3px double rgba(255,255,255,.5);margin-top:8px;padding-top:18px}
+.out-row.grand b{font-size:2rem;color:#3ddc97}
+.margin-bar{height:14px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden;display:flex;margin:22px 0 10px}
+.margin-bar i{display:block;height:100%;transition:width .7s cubic-bezier(.2,.8,.2,1)}
+#barProfit{background:#3ddc97}#barTax{background:var(--brass-l)}#barExp{background:rgba(255,255,255,.35)}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:.8rem;color:#a9bfb4;font-weight:600}
+.legend i{width:10px;height:10px;border-radius:3px;display:inline-block;margin-right:6px}
+.calc-note{font-size:.82rem;color:#8fa8a0;margin-top:20px}
+</style>
+</head>
+<body>
+<style>
+/* About */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.photo-frame{position:relative}
+.photo-frame::before{content:"";position:absolute;inset:22px -22px -22px 22px;border:2px solid var(--brass);border-radius:6px;z-index:0}
+.photo-frame img{position:relative;z-index:1;border-radius:6px;aspect-ratio:4/3.1;object-fit:cover;width:100%;box-shadow:var(--shadow)}
+.photo-badge{
+  position:absolute;z-index:2;left:-18px;bottom:34px;background:var(--ink);color:#e9f0ea;
+  padding:18px 22px;border-radius:14px;box-shadow:var(--shadow);animation:floaty 5s ease-in-out infinite;
+}
+.photo-badge b{font-family:"IBM Plex Mono",monospace;font-size:1.6rem;color:#3ddc97;display:block;line-height:1.1}
+.photo-badge span{font-size:.8rem;color:#a9bfb4;font-weight:600}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.about-copy h2{font-family:"Playfair Display",serif;font-size:clamp(2rem,3.4vw,2.9rem);line-height:1.14;margin:12px 0 18px}
+.about-copy h2 em{font-style:italic;color:var(--emerald-d)}
+.about-copy p{color:var(--ink2);margin-bottom:16px}
+.check-list{list-style:none;margin:24px 0 32px;display:grid;grid-template-columns:1fr 1fr;gap:12px 24px}
+.check-list li{padding-left:32px;position:relative;font-weight:700;font-size:.96rem}
+.check-list li::before{
+  content:"✓";position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:50%;
+  background:var(--emerald);color:#fff;display:grid;place-items:center;font-size:.72rem;font-weight:800;
+}
+
+/* Process */
+.process{background:var(--paper2)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative;margin-top:14px}
+.steps::before{content:"";position:absolute;top:27px;left:4%;right:4%;height:2px;background:var(--line2)}
+.steps::after{
+  content:"";position:absolute;top:27px;left:4%;height:2px;width:0;background:var(--emerald);
+  transition:width 2s cubic-bezier(.7,0,.2,1);
+}
+.steps.in::after{width:92%}
+.step{padding:0 26px 0 0;position:relative}
+.step-dot{
+  width:56px;height:56px;border-radius:50%;background:var(--surface2);border:2px solid var(--emerald);
+  display:grid;place-items:center;font-family:"IBM Plex Mono",monospace;font-weight:600;color:var(--emerald-d);
+  position:relative;z-index:1;margin-bottom:22px;transition:transform .35s,background .35s,color .35s;
+}
+.step:hover .step-dot{transform:scale(1.14) rotate(-8deg);background:var(--emerald);color:#fff}
+.step h3{font-family:"Playfair Display",serif;font-size:1.3rem;margin-bottom:8px}
+.step p{color:var(--ink2);font-size:.95rem}
+.step .when{font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.18em;color:var(--brass);font-weight:600;display:block;margin-bottom:8px}
+
+/* Pricing as statement columns */
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:2px solid var(--ink);border-radius:8px;overflow:hidden;background:var(--surface2)}
+.plan{padding:38px 34px;border-right:1px solid var(--line2);position:relative;transition:background .35s}
+.plan:last-child{border-right:0}
+.plan:hover{background:var(--paper)}
+.plan.featured{background:var(--ink);color:#e9f0ea}
+.plan.featured:hover{background:var(--ink)}
+.plan .acct{font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.26em;color:var(--brass);font-weight:600}
+.plan h3{font-family:"Playfair Display",serif;font-size:1.65rem;margin:10px 0 6px}
+.plan .for{color:var(--muted);font-size:.92rem;min-height:3em}
+.plan.featured .for{color:#a9bfb4}
+.plan .amount{font-family:"IBM Plex Mono",monospace;font-size:2.7rem;font-weight:600;margin:20px 0 2px;line-height:1}
+.plan .amount small{font-size:.95rem;color:var(--muted)}
+.plan ul{list-style:none;margin:24px 0 30px;border-top:1px dashed var(--line2)}
+.plan li{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px dashed var(--line2);font-size:.94rem;font-weight:600}
+.plan li b{color:var(--emerald-d);font-family:"IBM Plex Mono",monospace;font-weight:600}
+.plan.featured li b{color:#3ddc97}
+.plan .btn{width:100%;justify-content:center}
+.plan-tag{
+  position:absolute;top:20px;right:-38px;transform:rotate(38deg);background:var(--brass-l);color:#0c1f2e;
+  font-family:"IBM Plex Mono",monospace;font-size:.62rem;font-weight:600;letter-spacing:.18em;padding:6px 44px;
+}
+
+/* Testimonials */
+.testi{background:var(--paper2);text-align:center}
+.quote-mark{font-family:"Playfair Display",serif;font-size:5rem;line-height:.6;color:var(--brass);display:block;margin-bottom:26px}
+.testi blockquote{
+  font-family:"Playfair Display",serif;font-size:clamp(1.45rem,2.8vw,2.15rem);font-weight:600;font-style:italic;
+  line-height:1.4;max-width:52rem;margin:0 auto;min-height:4.2em;transition:opacity .4s,transform .4s;
+}
+.testi blockquote.swap{opacity:0;transform:translateY(14px)}
+.testi-who{margin-top:28px;font-weight:800}
+.testi-who span{display:block;color:var(--muted);font-weight:600;font-size:.9rem}
+.testi-nav{display:flex;justify-content:center;align-items:center;gap:18px;margin-top:36px}
+.testi-nav button{
+  width:52px;height:52px;border-radius:50%;border:1.5px solid var(--ink);background:transparent;
+  font-size:1.15rem;transition:all .25s;
+}
+.testi-nav button:hover{background:var(--ink);color:var(--paper);transform:scale(1.08)}
+.dots{display:flex;gap:9px}
+.dots i{width:10px;height:10px;border-radius:50%;background:var(--line2);transition:all .3s;cursor:pointer}
+.dots i.on{background:var(--emerald);transform:scale(1.35)}
+
+/* FAQ + contact */
+.faq-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:start}
+.faq-item{border-bottom:1px solid var(--line2)}
+.faq-item:first-child{border-top:2px solid var(--ink)}
+.faq-btn{
+  width:100%;background:none;border:0;text-align:left;display:flex;justify-content:space-between;align-items:center;
+  gap:18px;padding:22px 4px;min-height:60px;font-weight:800;font-size:1.05rem;
+}
+.faq-btn .fi{flex:0 0 34px;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--emerald);color:var(--emerald-d);display:grid;place-items:center;transition:transform .4s,background .3s}
+.faq-item.open .fi{transform:rotate(45deg);background:var(--emerald);color:#fff}
+.faq-body{max-height:0;overflow:hidden;transition:max-height .5s cubic-bezier(.7,0,.2,1)}
+.faq-body p{padding:0 44px 24px 4px;color:var(--ink2)}
+
+.contact{background:var(--ink);color:#e9f0ea}
+.contact .sec-head h2 em{color:var(--brass-l)}
+.contact .sec-head p{color:#a9bfb4}
+.contact-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:64px}
+.c-line{display:flex;gap:18px;padding:20px 0;border-bottom:1px dashed rgba(255,255,255,.18);align-items:flex-start}
+.c-line .ic{
+  flex:0 0 46px;width:46px;height:46px;border-radius:12px;background:rgba(255,255,255,.07);
+  display:grid;place-items:center;font-size:1.15rem;
+}
+.c-line b{display:block;font-family:"IBM Plex Mono",monospace;font-size:.66rem;letter-spacing:.26em;color:#a9bfb4;margin-bottom:4px}
+.c-line a,.c-line span.v{font-weight:700;font-size:1.05rem}
+.c-line a:hover{color:#3ddc97}
+form{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.field{display:flex;flex-direction:column;gap:8px}
+.field.full{grid-column:1/-1}
+.field label{font-family:"IBM Plex Mono",monospace;font-size:.66rem;letter-spacing:.24em;color:#a9bfb4;font-weight:600}
+.field input,.field select,.field textarea{
+  background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.2);border-radius:12px;
+  padding:15px 16px;min-height:54px;color:#fff;outline:none;transition:border-color .25s,background .25s;width:100%;
+}
+.field select option{color:#0c1f2e}
+.field textarea{min-height:120px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:#3ddc97;background:rgba(255,255,255,.1)}
+.form-actions{grid-column:1/-1;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.form-msg{grid-column:1/-1;font-weight:700;color:#3ddc97;min-height:1.5em}
+
+footer{padding:44px 56px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center;background:var(--paper)}
+footer .f-brand{font-family:"Playfair Display",serif;font-weight:800;font-size:1.2rem}
+footer p,footer a{color:var(--muted);font-size:.9rem;font-weight:600}
+footer nav{display:flex;gap:8px;flex-wrap:wrap}
+footer nav a{padding:10px 12px;min-height:40px;display:inline-flex;align-items:center}
+footer nav a:hover{color:var(--emerald-d)}
+
+/* Mobile menu overlay */
+.menu-overlay{
+  position:fixed;inset:0;z-index:90;background:var(--rail);color:#fff;padding:96px 34px 40px;
+  transform:translateY(-102%);transition:transform .55s cubic-bezier(.7,0,.2,1),visibility .55s;visibility:hidden;width:100%;max-width:100vw;overflow:hidden;display:flex;flex-direction:column;
+}
+.menu-overlay.open{transform:none;visibility:visible}
+.menu-overlay a.mlink{
+  font-family:"Playfair Display",serif;font-size:2rem;font-weight:700;padding:14px 0;min-height:60px;
+  border-bottom:1px dashed rgba(255,255,255,.16);display:flex;gap:16px;align-items:baseline;
+}
+.menu-overlay a.mlink .no{font-family:"IBM Plex Mono",monospace;font-size:.75rem;color:var(--brass-l)}
+.menu-close{position:absolute;top:20px;right:20px;width:52px;height:52px;border-radius:50%;border:1.5px solid rgba(255,255,255,.4);background:none;color:#fff;font-size:1.3rem}
+
+@media (max-width:1100px){
+  .hero-grid,.calc-grid,.about-grid,.faq-grid,.contact-grid{grid-template-columns:1fr}
+  .ledger-wrap{max-width:560px}
+  .steps{grid-template-columns:1fr 1fr;gap:40px 20px}
+  .steps::before,.steps::after{display:none}
+  .price-grid{grid-template-columns:1fr}
+  .plan{border-right:0;border-bottom:1px solid var(--line2)}
+  .plan:last-child{border-bottom:0}
+  .plan .for{min-height:0}
+}
+@media (max-width:860px){
+  .rail{display:none}
+  .main{margin-left:0}
+  .topbar{
+    display:flex;align-items:center;justify-content:space-between;gap:14px;
+    position:sticky;top:0;z-index:70;background:var(--rail);color:#fff;padding:14px 20px;
+  }
+  .topbar .brand-name{font-size:1.08rem}
+  .burger{width:48px;height:48px;border-radius:12px;border:1.5px solid rgba(255,255,255,.35);background:none;color:#fff;font-size:1.25rem}
+  section{padding:64px 22px}
+  .hero{padding:48px 22px 56px}
+  .eyebrow{font-size:.6rem;letter-spacing:.16em;white-space:nowrap;padding:8px 12px}
+  footer{padding:38px 22px}
+  .svc-btn{grid-template-columns:1fr auto 40px;gap:12px}
+  .svc-code{display:none}
+  .svc-inner{grid-template-columns:1fr;padding-left:10px}
+  .stamp{right:2px;width:100px;height:100px;bottom:52px}
+  .photo-badge{left:10px}
+  .check-list{grid-template-columns:1fr}
+  form{grid-template-columns:1fr}
+  .hero-stats b{font-size:1.3rem}
+  .lrow{padding-left:22px;gap:10px}
+  .ledger::before{left:36px}
+  .chart-box,.ledger-total{margin-left:22px;padding-left:0}
+  .ledger-total{padding-left:0}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+  .reveal,.lrow{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- Left rail -->
+<aside class="rail" aria-label="Site">
+  <a class="brand" href="#top">
+    <span class="brand-mark">Σ</span>
+    <span class="brand-name">Sterling Ledger<small>ACCOUNTING FIRM</small></span>
+  </a>
+  <nav id="railNav">
+    <a href="#services"><span class="no">01</span>Services</a>
+    <a href="#calculator"><span class="no">02</span>Calculator</a>
+    <a href="#about"><span class="no">03</span>About us</a>
+    <a href="#process"><span class="no">04</span>Process</a>
+    <a href="#pricing"><span class="no">05</span>Pricing</a>
+    <a href="#faq"><span class="no">06</span>Questions</a>
+    <a href="#contact"><span class="no">07</span>Contact</a>
+  </nav>
+  <div class="rail-foot">
+    <span class="lbl">TALK TO AN ACCOUNTANT</span>
+    <a href="tel:+15550142800">+1 (555) 014-2800</a>
+    <p>Mon–Fri, 9:00–18:00<br>14 Ledger House, Finance District</p>
+    <a class="rail-cta" href="#contact">Book free consultation</a>
+  </div>
+</aside>
+
+<!-- Mobile top bar -->
+<header class="topbar">
+  <a class="brand" href="#top">
+    <span class="brand-mark">Σ</span>
+    <span class="brand-name">Sterling Ledger<small>ACCOUNTING FIRM</small></span>
+  </a>
+  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">☰</button>
+</header>
+<div class="menu-overlay" id="menuOverlay" aria-hidden="true">
+  <button class="menu-close" id="menuClose" aria-label="Close menu">✕</button>
+  <a class="mlink" href="#services"><span class="no">01</span>Services</a>
+  <a class="mlink" href="#calculator"><span class="no">02</span>Calculator</a>
+  <a class="mlink" href="#about"><span class="no">03</span>About us</a>
+  <a class="mlink" href="#process"><span class="no">04</span>Process</a>
+  <a class="mlink" href="#pricing"><span class="no">05</span>Pricing</a>
+  <a class="mlink" href="#faq"><span class="no">06</span>Questions</a>
+  <a class="mlink" href="#contact"><span class="no">07</span>Contact</a>
+</div>
+
+<div class="main" id="top">
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-grid">
+    <div>
+      <span class="eyebrow"><i></i>CHARTERED ACCOUNTANTS · EST. 2009</span>
+      <h1>Every number,<br>in its <em>place.</em></h1>
+      <p class="lede">Bookkeeping, tax, payroll and CFO advice for businesses that would rather grow than reconcile. Clean books, filed on time, explained in plain words — every single month.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-solid" href="#contact">Book free consultation →</a>
+        <a class="btn btn-ghost" href="#calculator">Estimate my tax</a>
+      </div>
+      <div class="hero-stats">
+        <div><b><span data-count="640">0</span>+</b><span>clients on retainer</span></div>
+        <div><b>$<span data-count="48">0</span>M</b><span>tax saved for clients</span></div>
+        <div><b><span data-count="99">0</span>.8%</b><span>filings on time</span></div>
+      </div>
+    </div>
+
+    <div class="ledger-wrap" aria-label="Sample client balance sheet">
+      <div class="ledger">
+        <div class="ledger-head">
+          <h2>Balance Sheet</h2>
+          <span>CLIENT No. 0640 · Q4</span>
+        </div>
+        <div class="lrow" style="animation-delay:.15s"><span>Revenue received</span><span class="tag tag-cr">CREDIT</span><span class="amt">$182,400</span></div>
+        <div class="lrow" style="animation-delay:.35s"><span>Payroll &amp; contractors</span><span class="tag tag-dr">DEBIT</span><span class="amt">−$61,250</span></div>
+        <div class="lrow" style="animation-delay:.55s"><span>Tax provision set aside</span><span class="tag tag-dr">DEBIT</span><span class="amt">−$19,840</span></div>
+        <div class="lrow" style="animation-delay:.75s"><span>VAT reclaimed</span><span class="tag tag-cr">CREDIT</span><span class="amt">$6,310</span></div>
+        <div class="chart-box" aria-hidden="true">
+          <svg viewBox="0 0 460 120" role="img" aria-label="Cash flow trending upward">
+            <defs>
+              <linearGradient id="ag" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#0b7a55" stop-opacity=".32"/>
+                <stop offset="1" stop-color="#0b7a55" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <g stroke="currentColor" opacity=".12">
+              <line x1="0" y1="30" x2="460" y2="30"/><line x1="0" y1="60" x2="460" y2="60"/><line x1="0" y1="90" x2="460" y2="90"/>
+            </g>
+            <path class="chart-area" d="M0,102 C60,96 90,78 140,82 C190,86 220,58 270,60 C320,62 350,38 400,30 L460,14 L460,120 L0,120 Z" fill="url(#ag)"/>
+            <path class="chart-line" d="M0,102 C60,96 90,78 140,82 C190,86 220,58 270,60 C320,62 350,38 400,30 L460,14" fill="none" stroke="#0b7a55" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="460" cy="14" r="6" fill="#b0823c"/>
+          </svg>
+        </div>
+        <div class="ledger-total">
+          <span>NET POSITION</span>
+          <b id="netTotal">$0</b>
+        </div>
+      </div>
+      <div class="stamp">BALANCED<br>✓ AUDITED</div>
+    </div>
+  </div>
+</header>
+
+<!-- TICKER -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track" id="tickerTrack">
+    <span>TAX PLANNING <b>◆</b></span><span>BOOKKEEPING <b>◆</b></span><span>PAYROLL <b>◆</b></span><span>AUDIT &amp; ASSURANCE <b>◆</b></span><span>VAT RETURNS <b>◆</b></span><span>CFO ADVISORY <b>◆</b></span><span>COMPANY FORMATION <b>◆</b></span><span>CASH-FLOW FORECASTING <b>◆</b></span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="no">01 — CHART OF SERVICES</span><h2>Open the ledger,<br>pick your <em>account.</em></h2></div>
+      <p>Every service is a line item with a fixed monthly price. Tap a row to see exactly what is included — no hourly meters, no surprise invoices.</p>
+    </div>
+    <div class="svc-list" id="svcList">
+      <div class="svc open">
+        <button class="svc-btn" aria-expanded="true"><span class="svc-code">ACCT 1001</span><span class="svc-name">Bookkeeping &amp; Monthly Close</span><span class="svc-price">from $249/mo</span><span class="svc-plus">+</span></button>
+        <div class="svc-body"><div class="svc-inner"><span></span>
+          <p>Your transactions categorised, reconciled and closed by the 10th of every month, with a one-page report you will actually read.</p>
+          <ul><li>Bank &amp; card reconciliation</li><li>Profit &amp; loss + balance sheet</li><li>Receipt capture app included</li><li>Quarterly review call</li></ul>
+        </div></div>
+      </div>
+      <div class="svc">
+        <button class="svc-btn" aria-expanded="false"><span class="svc-code">ACCT 1002</span><span class="svc-name">Tax Planning &amp; Filing</span><span class="svc-price">from $399/mo</span><span class="svc-plus">+</span></button>
+        <div class="svc-body"><div class="svc-inner"><span></span>
+          <p>We plan your tax position before the year ends — not after — so deductions, timing and structure work in your favour legally.</p>
+          <ul><li>Corporate &amp; personal returns</li><li>Quarterly tax estimates</li><li>Deduction &amp; relief review</li><li>Deadline reminders, always</li></ul>
+        </div></div>
+      </div>
+      <div class="svc">
+        <button class="svc-btn" aria-expanded="false"><span class="svc-code">ACCT 1003</span><span class="svc-name">Payroll &amp; HR Admin</span><span class="svc-price">from $179/mo</span><span class="svc-plus">+</span></button>
+        <div class="svc-body"><div class="svc-inner"><span></span>
+          <p>Payslips, pensions, withholdings and filings handled end-to-end. Your team gets paid right, on time, every time.</p>
+          <ul><li>Monthly &amp; weekly payroll runs</li><li>Pension &amp; benefits admin</li><li>New-starter onboarding pack</li><li>Year-end payroll reports</li></ul>
+        </div></div>
+      </div>
+      <div class="svc">
+        <button class="svc-btn" aria-expanded="false"><span class="svc-code">ACCT 1004</span><span class="svc-name">Audit &amp; Assurance</span><span class="svc-price">from $1,900/audit</span><span class="svc-plus">+</span></button>
+        <div class="svc-body"><div class="svc-inner"><span></span>
+          <p>Independent audits that satisfy lenders, investors and regulators — delivered with findings ranked by what matters most.</p>
+          <ul><li>Statutory &amp; voluntary audits</li><li>Internal controls review</li><li>Investor-ready statements</li><li>Management letter included</li></ul>
+        </div></div>
+      </div>
+      <div class="svc">
+        <button class="svc-btn" aria-expanded="false"><span class="svc-code">ACCT 1005</span><span class="svc-name">VAT &amp; Sales Tax</span><span class="svc-price">from $149/mo</span><span class="svc-plus">+</span></button>
+        <div class="svc-body"><div class="svc-inner"><span></span>
+          <p>Registration, returns and reclaim reviews across jurisdictions, including cross-border e-commerce rules.</p>
+          <ul><li>VAT registration &amp; returns</li><li>Input tax reclaim review</li><li>Cross-border guidance</li><li>Inspection support</li></ul>
+        </div></div>
+      </div>
+      <div class="svc">
+        <button class="svc-btn" aria-expanded="false"><span class="svc-code">ACCT 1006</span><span class="svc-name">Virtual CFO Advisory</span><span class="svc-price">from $899/mo</span><span class="svc-plus">+</span></button>
+        <div class="svc-body"><div class="svc-inner"><span></span>
+          <p>A senior finance partner in your corner: forecasts, pricing decisions, hiring plans and board-ready numbers.</p>
+          <ul><li>13-week cash-flow forecast</li><li>Budget vs. actual reviews</li><li>Pricing &amp; margin analysis</li><li>Fundraising support</li></ul>
+        </div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CALCULATOR -->
+<section class="calc-sec" id="calculator">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="no">02 — DO THE MATHS</span><h2>What would you<br>keep <em>after tax?</em></h2></div>
+      <p>Drag the sliders. This is the same first-pass estimate we run in your free consultation — then we look for the legal ways to keep more.</p>
+    </div>
+    <div class="calc-grid">
+      <div>
+        <div class="calc-field">
+          <label for="revRange">Monthly revenue <output id="revOut">$85,000</output></label>
+          <input type="range" id="revRange" min="5000" max="250000" step="1000" value="85000">
+        </div>
+        <div class="calc-field">
+          <label for="expRange">Operating expenses <output id="expOut">58%</output></label>
+          <input type="range" id="expRange" min="10" max="92" step="1" value="58">
+        </div>
+        <div class="calc-field">
+          <label>Tax rate</label>
+          <div class="rate-row" id="rateRow">
+            <button type="button" class="rate-btn" data-rate="15">15% · small co.</button>
+            <button type="button" class="rate-btn sel" data-rate="21">21% · standard</button>
+            <button type="button" class="rate-btn" data-rate="28">28% · higher</button>
+          </div>
+        </div>
+        <a class="btn btn-green" href="#contact">Get my exact figure →</a>
+      </div>
+      <div class="calc-out" aria-live="polite">
+        <h3>ESTIMATED MONTHLY STATEMENT</h3>
+        <div class="out-row"><span>Revenue</span><b id="oRev">$85,000</b></div>
+        <div class="out-row"><span>Expenses</span><b id="oExp">−$49,300</b></div>
+        <div class="out-row"><span>Profit before tax</span><b id="oProfit">$35,700</b></div>
+        <div class="out-row"><span>Estimated tax</span><b id="oTax">−$7,497</b></div>
+        <div class="out-row grand"><span>You keep / month</span><b id="oNet">$28,203</b></div>
+        <div class="margin-bar" aria-hidden="true">
+          <i id="barExp"></i><i id="barTax"></i><i id="barProfit"></i>
+        </div>
+        <div class="legend">
+          <span><i style="background:rgba(255,255,255,.35)"></i>Expenses</span>
+          <span><i style="background:var(--brass-l)"></i>Tax</span>
+          <span><i style="background:#3ddc97"></i>You keep · <b id="oMargin">33%</b> margin</span>
+        </div>
+        <p class="calc-note">Estimate only, before allowances and reliefs. Most new clients keep 6–11% more after our first tax-planning review.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap about-grid">
+    <div class="photo-frame reveal">
+      <img src="assets/img1.jpg" alt="Sterling Ledger accountants reviewing financial charts with a client" loading="lazy">
+      <div class="photo-badge"><b>16 yrs</b><span>balancing books<br>since 2009</span></div>
+    </div>
+    <div class="about-copy">
+      <span class="no mono" style="color:var(--brass);letter-spacing:.3em;font-size:.78rem;font-weight:600">03 — THE FIRM</span>
+      <h2>Accountants who speak <em>human,</em> not just numbers.</h2>
+      <p>We started Sterling Ledger because business owners kept telling us the same story: their accountant only appeared at year-end, with a bill and bad news. We work the opposite way — inside your numbers every month, flagging problems while they are still small.</p>
+      <p>Today 28 chartered accountants, tax specialists and payroll experts look after 640+ companies, from two-person studios to groups turning over $40M.</p>
+      <ul class="check-list">
+        <li>Fixed monthly pricing</li>
+        <li>Named accountant, direct line</li>
+        <li>Replies within one business day</li>
+        <li>Xero, QuickBooks &amp; Sage partners</li>
+        <li>Free switching from your old firm</li>
+        <li>No lock-in contracts</li>
+      </ul>
+      <a class="btn btn-solid" href="#process">See how we work →</a>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="process">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="no">04 — ONBOARDING</span><h2>Balanced in<br><em>four entries.</em></h2></div>
+      <p>Switching accountants sounds painful. It takes us about two weeks, and you sign exactly one form.</p>
+    </div>
+    <div class="steps reveal" id="steps">
+      <div class="step"><div class="step-dot">01</div><span class="when">DAY 1</span><h3>Free consultation</h3><p>A 30-minute call about your business, your current setup and where money is leaking.</p></div>
+      <div class="step"><div class="step-dot">02</div><span class="when">WEEK 1</span><h3>We collect everything</h3><p>We write to your old accountant, gather records and connect your bank feeds. You sign one authorisation.</p></div>
+      <div class="step"><div class="step-dot">03</div><span class="when">WEEK 2</span><h3>Clean-up &amp; catch-up</h3><p>We reconcile the backlog, fix miscoded items and set your chart of accounts up properly.</p></div>
+      <div class="step"><div class="step-dot">04</div><span class="when">EVERY MONTH</span><h3>Close &amp; report</h3><p>Books closed by the 10th, a one-page report in your inbox, and a call whenever you need one.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="no">05 — STATEMENT OF FEES</span><h2>Fixed fees.<br><em>No asterisks.</em></h2></div>
+      <p>One monthly figure covering the work listed. If your business outgrows a plan, we tell you before the invoice changes — never after.</p>
+    </div>
+    <div class="price-grid">
+      <div class="plan">
+        <span class="acct">PLAN A · SOLE TRADER</span>
+        <h3>Essential</h3>
+        <p class="for">For freelancers and one-person businesses getting organised.</p>
+        <div class="amount">$149<small>/mo</small></div>
+        <ul>
+          <li>Bookkeeping <b>✓</b></li>
+          <li>Annual tax return <b>✓</b></li>
+          <li>VAT returns <b>—</b></li>
+          <li>Payroll <b>—</b></li>
+          <li>Review calls <b>2/yr</b></li>
+        </ul>
+        <a class="btn btn-ghost" href="#contact" data-plan="Essential ($149/mo)">Start with Essential</a>
+      </div>
+      <div class="plan featured">
+        <span class="plan-tag">MOST CHOSEN</span>
+        <span class="acct">PLAN B · GROWING COMPANY</span>
+        <h3>Growth</h3>
+        <p class="for">For companies with a team, VAT and real monthly decisions to make.</p>
+        <div class="amount">$449<small>/mo</small></div>
+        <ul>
+          <li>Bookkeeping + monthly close <b>✓</b></li>
+          <li>Tax planning &amp; filing <b>✓</b></li>
+          <li>VAT returns <b>✓</b></li>
+          <li>Payroll up to 15 staff <b>✓</b></li>
+          <li>Review calls <b>monthly</b></li>
+        </ul>
+        <a class="btn btn-green" href="#contact" data-plan="Growth ($449/mo)">Start with Growth</a>
+      </div>
+      <div class="plan">
+        <span class="acct">PLAN C · FINANCE TEAM</span>
+        <h3>Partner</h3>
+        <p class="for">For established businesses that want a virtual finance department.</p>
+        <div class="amount">$1,190<small>/mo</small></div>
+        <ul>
+          <li>Everything in Growth <b>✓</b></li>
+          <li>Virtual CFO advisory <b>✓</b></li>
+          <li>Cash-flow forecasting <b>✓</b></li>
+          <li>Payroll, unlimited staff <b>✓</b></li>
+          <li>Board reporting <b>✓</b></li>
+        </ul>
+        <a class="btn btn-ghost" href="#contact" data-plan="Partner ($1,190/mo)">Start with Partner</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testi" id="voices">
+  <div class="wrap">
+    <span class="quote-mark" aria-hidden="true">“</span>
+    <blockquote id="quoteText"></blockquote>
+    <div class="testi-who" id="quoteWho"></div>
+    <div class="testi-nav">
+      <button id="qPrev" aria-label="Previous testimonial">←</button>
+      <div class="dots" id="qDots"></div>
+      <button id="qNext" aria-label="Next testimonial">→</button>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="wrap faq-grid">
+    <div>
+      <span class="no mono" style="color:var(--brass);letter-spacing:.3em;font-size:.78rem;font-weight:600">06 — QUESTIONS</span>
+      <h2 class="serif" style="font-size:clamp(2rem,3.4vw,2.9rem);line-height:1.14;margin:12px 0 18px">Asked at every<br><em style="color:var(--emerald-d)">first meeting.</em></h2>
+      <p style="color:var(--ink2);max-width:24rem">Something else on your mind? Bring it to the free consultation — we answer plainly, even when the answer is “you don't need us yet.”</p>
+      <p style="margin-top:26px"><a class="btn btn-ghost" href="#contact">Ask us directly →</a></p>
+    </div>
+    <div id="faqList">
+      <div class="faq-item open">
+        <button class="faq-btn" aria-expanded="true">Can you take over mid-year?<span class="fi">+</span></button>
+        <div class="faq-body"><p>Yes — most clients join mid-year. We collect your records from your previous accountant, reconcile up to today, and pick up filings from the next deadline. There is no gap in cover and no double-charging.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-btn" aria-expanded="false">What software do I need?<span class="fi">+</span></button>
+        <div class="faq-body"><p>None to start. We set you up on Xero or QuickBooks (subscription included in Growth and Partner plans) and connect your bank feeds. If you already use Sage or spreadsheets, we migrate you free.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-btn" aria-expanded="false">Are there really no extra charges?<span class="fi">+</span></button>
+        <div class="faq-body"><p>Your plan covers everything listed, including calls and emails. One-off work outside the plan — an audit, a company sale, a tax investigation — is quoted in writing before we start, never billed by surprise.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-btn" aria-expanded="false">How fast will I hear back?<span class="fi">+</span></button>
+        <div class="faq-body"><p>Within one business day, from your named accountant — not a ticket queue. Urgent filing questions the same day. In 2025 our average first reply was 3 hours 40 minutes.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-btn" aria-expanded="false">Do you work with businesses outside the city?<span class="fi">+</span></button>
+        <div class="faq-body"><p>Yes. About 70% of our clients are fully remote. Everything — onboarding, document sharing, monthly reviews — runs online, with video calls whenever face-to-face helps.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="no">07 — OPEN AN ACCOUNT</span><h2>First consultation<br>is <em>on us.</em></h2></div>
+      <p>Thirty minutes, your numbers on screen, a clear quote at the end. If we're not the right firm, we'll tell you who is.</p>
+    </div>
+    <div class="contact-grid">
+      <div>
+        <div class="c-line"><span class="ic">☎</span><div><b>CALL</b><a href="tel:+15550142800">+1 (555) 014-2800</a></div></div>
+        <div class="c-line"><span class="ic">✉</span><div><b>EMAIL</b><a href="mailto:hello@sterlingledger.example">hello@sterlingledger.example</a></div></div>
+        <div class="c-line"><span class="ic">⌖</span><div><b>OFFICE</b><span class="v">14 Ledger House, Finance District</span></div></div>
+        <div class="c-line"><span class="ic">◷</span><div><b>HOURS</b><span class="v">Mon–Fri · 9:00–18:00</span></div></div>
+      </div>
+      <form id="consultForm" novalidate>
+        <div class="field"><label for="fName">YOUR NAME *</label><input id="fName" name="name" type="text" placeholder="Alex Morgan" required autocomplete="name"></div>
+        <div class="field"><label for="fEmail">EMAIL *</label><input id="fEmail" name="email" type="email" placeholder="alex@company.com" required autocomplete="email"></div>
+        <div class="field"><label for="fBiz">BUSINESS TYPE</label>
+          <select id="fBiz" name="business">
+            <option>Sole trader / freelancer</option><option>Limited company</option><option>Partnership</option><option>E-commerce / online</option><option>Not started yet</option>
+          </select>
+        </div>
+        <div class="field"><label for="fPlan">PLAN YOU'RE EYEING</label>
+          <select id="fPlan" name="plan">
+            <option>Not sure yet</option><option>Essential ($149/mo)</option><option>Growth ($449/mo)</option><option>Partner ($1,190/mo)</option><option>One-off service</option>
+          </select>
+        </div>
+        <div class="field full"><label for="fMsg">WHAT SHOULD WE LOOK AT FIRST?</label>
+          <textarea id="fMsg" name="message" placeholder="e.g. Two years of unfiled returns and a payroll that's grown to 12 people…"></textarea>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-green">Send via email →</button>
+          <button type="button" class="btn btn-ghost" id="copyBtn" style="border-color:rgba(255,255,255,.4);color:#fff">Copy my request</button>
+        </div>
+        <p class="form-msg" id="formMsg" role="status"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>
+    <div class="f-brand">Σ Sterling Ledger</div>
+    <p>Chartered accountants · Every number, in its place.</p>
+  </div>
+  <nav aria-label="Footer">
+    <a href="#services">Services</a><a href="#calculator">Calculator</a><a href="#pricing">Pricing</a><a href="#faq">Questions</a><a href="#contact">Contact</a>
+  </nav>
+  <p>© <span id="year"></span> Sterling Ledger LLP</p>
+</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var fmt=function(n){return "$"+Math.round(Math.abs(n)).toLocaleString("en-US");};
+
+  /* Ticker: duplicate for seamless loop */
+  var track=document.getElementById("tickerTrack");
+  track.innerHTML+=track.innerHTML;
+
+  /* Mobile menu */
+  var overlay=document.getElementById("menuOverlay"),burger=document.getElementById("burger");
+  function setMenu(open){
+    overlay.classList.toggle("open",open);
+    overlay.setAttribute("aria-hidden",String(!open));
+    burger.setAttribute("aria-expanded",String(open));
+    document.body.style.overflow=open?"hidden":"";
+  }
+  burger.addEventListener("click",function(){setMenu(true);});
+  document.getElementById("menuClose").addEventListener("click",function(){setMenu(false);});
+  overlay.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(){setMenu(false);});});
+
+  /* Counters */
+  function animateCount(el,target,dur,formatter){
+    var start=null;
+    function step(t){
+      if(!start)start=t;
+      var p=Math.min((t-start)/dur,1),e=1-Math.pow(1-p,3);
+      el.textContent=formatter(target*e);
+      if(p<1)requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  document.querySelectorAll("[data-count]").forEach(function(el){
+    animateCount(el,parseFloat(el.getAttribute("data-count")),1800,function(v){return Math.round(v).toLocaleString("en-US");});
+  });
+  animateCount(document.getElementById("netTotal"),107620,2200,function(v){return fmt(v);});
+
+  /* Reveal on scroll + process line */
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target);}
+    });
+  },{threshold:.14});
+  document.querySelectorAll(".reveal").forEach(function(el){io.observe(el);});
+
+  /* Accordions (services + faq) */
+  function accordion(listSel,itemSel,btnSel,bodySel){
+    var items=document.querySelectorAll(listSel+" "+itemSel);
+    function setBody(item){
+      var body=item.querySelector(bodySel);
+      body.style.maxHeight=item.classList.contains("open")?body.scrollHeight+"px":"0px";
+      item.querySelector(btnSel).setAttribute("aria-expanded",String(item.classList.contains("open")));
+    }
+    items.forEach(function(item){
+      setBody(item);
+      item.querySelector(btnSel).addEventListener("click",function(){
+        var wasOpen=item.classList.contains("open");
+        items.forEach(function(i){i.classList.remove("open");setBody(i);});
+        if(!wasOpen){item.classList.add("open");setBody(item);}
+      });
+    });
+    window.addEventListener("resize",function(){items.forEach(setBody);});
+  }
+  accordion("#svcList",".svc",".svc-btn",".svc-body");
+  accordion("#faqList",".faq-item",".faq-btn",".faq-body");
+
+  /* Calculator */
+  var rev=document.getElementById("revRange"),exp=document.getElementById("expRange"),rate=21;
+  function paintRange(input){
+    var p=(input.value-input.min)/(input.max-input.min)*100;
+    input.style.setProperty("--fill",p+"%");
+  }
+  function calc(){
+    paintRange(rev);paintRange(exp);
+    var revenue=+rev.value,expPct=+exp.value;
+    var expenses=revenue*expPct/100,profit=revenue-expenses;
+    var tax=Math.max(profit,0)*rate/100,net=profit-tax;
+    document.getElementById("revOut").textContent=fmt(revenue);
+    document.getElementById("expOut").textContent=expPct+"%";
+    document.getElementById("oRev").textContent=fmt(revenue);
+    document.getElementById("oExp").textContent="−"+fmt(expenses);
+    document.getElementById("oProfit").textContent=(profit<0?"−":"")+fmt(profit);
+    document.getElementById("oTax").textContent="−"+fmt(tax);
+    document.getElementById("oNet").textContent=(net<0?"−":"")+fmt(net);
+    var margin=revenue?net/revenue*100:0;
+    document.getElementById("oMargin").textContent=Math.round(margin)+"%";
+    document.getElementById("barExp").style.width=(expenses/revenue*100)+"%";
+    document.getElementById("barTax").style.width=(tax/revenue*100)+"%";
+    document.getElementById("barProfit").style.width=Math.max(net,0)/revenue*100+"%";
+  }
+  rev.addEventListener("input",calc);
+  exp.addEventListener("input",calc);
+  document.querySelectorAll(".rate-btn").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      document.querySelectorAll(".rate-btn").forEach(function(b){b.classList.remove("sel");});
+      btn.classList.add("sel");rate=+btn.getAttribute("data-rate");calc();
+    });
+  });
+  calc();
+
+  /* Testimonials */
+  var quotes=[
+    {q:"They found $31,000 of tax we were overpaying in the first quarter. The monthly report alone is worth the fee — I finally know my margins.",w:"Priya Nair",r:"Founder, Nair Interiors · client since 2021"},
+    {q:"Our old accountant appeared once a year with bad news. Sterling Ledger closes our books by the 10th and calls before problems grow teeth.",w:"Marcus Doyle",r:"Director, Doyle Logistics · client since 2019"},
+    {q:"Payroll for 40 staff, VAT in three countries, zero missed deadlines in four years. It just happens, quietly, every month.",w:"Elena Fischer",r:"COO, Fischer Retail Group · client since 2020"},
+    {q:"As a first-time founder I ask naive questions weekly. They answer in plain English and never make me feel small for asking.",w:"Tom Adeyemi",r:"CEO, Brightpath Studio · client since 2023"}
+  ];
+  var qi=0,qText=document.getElementById("quoteText"),qWho=document.getElementById("quoteWho"),qDots=document.getElementById("qDots"),qTimer;
+  quotes.forEach(function(_,i){
+    var d=document.createElement("i");
+    if(i===0)d.className="on";
+    d.setAttribute("role","button");d.setAttribute("aria-label","Show testimonial "+(i+1));
+    d.addEventListener("click",function(){showQuote(i);restartQ();});
+    qDots.appendChild(d);
+  });
+  function renderQuote(){
+    qText.textContent=quotes[qi].q;
+    qWho.innerHTML=quotes[qi].w+"<span>"+quotes[qi].r+"</span>";
+    qDots.querySelectorAll("i").forEach(function(d,i){d.classList.toggle("on",i===qi);});
+  }
+  function showQuote(i){
+    qText.classList.add("swap");
+    setTimeout(function(){qi=(i+quotes.length)%quotes.length;renderQuote();qText.classList.remove("swap");},380);
+  }
+  function restartQ(){clearInterval(qTimer);qTimer=setInterval(function(){showQuote(qi+1);},6500);}
+  document.getElementById("qPrev").addEventListener("click",function(){showQuote(qi-1);restartQ();});
+  document.getElementById("qNext").addEventListener("click",function(){showQuote(qi+1);restartQ();});
+  renderQuote();restartQ();
+
+  /* Pricing buttons pre-select the plan */
+  document.querySelectorAll("[data-plan]").forEach(function(a){
+    a.addEventListener("click",function(){
+      document.getElementById("fPlan").value=a.getAttribute("data-plan");
+    });
+  });
+
+  /* Contact form: mailto + copy (static page, no fake submit) */
+  var form=document.getElementById("consultForm"),msg=document.getElementById("formMsg");
+  function requestText(){
+    var name=document.getElementById("fName").value.trim(),
+        email=document.getElementById("fEmail").value.trim();
+    if(!name||!email||email.indexOf("@")<1){
+      msg.textContent="Please add your name and a valid email first.";
+      return null;
+    }
+    return "Free consultation request — Sterling Ledger\n\n"+
+      "Name: "+name+"\nEmail: "+email+
+      "\nBusiness type: "+document.getElementById("fBiz").value+
+      "\nPlan: "+document.getElementById("fPlan").value+
+      "\n\nWhat to look at first:\n"+(document.getElementById("fMsg").value.trim()||"—");
+  }
+  form.addEventListener("submit",function(e){
+    e.preventDefault();
+    var text=requestText();if(!text)return;
+    msg.textContent="Opening your email app with the request ready to send…";
+    var a=document.createElement("a");
+    a.href="mailto:hello@sterlingledger.example?subject="+
+      encodeURIComponent("Free consultation request")+"&body="+encodeURIComponent(text);
+    document.body.appendChild(a);a.click();a.remove();
+  });
+  document.getElementById("copyBtn").addEventListener("click",function(){
+    var text=requestText();if(!text)return;
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){
+        msg.textContent="Copied — paste it into any email or message to us.";
+      },function(){msg.textContent="Copy was blocked by the browser — use “Send via email” instead.";});
+    }else{
+      msg.textContent="Copy isn't available here — use “Send via email” instead.";
+    }
+  });
+
+  /* Active rail link */
+  var railLinks=document.querySelectorAll("#railNav a");
+  var secIO=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){
+        railLinks.forEach(function(a){
+          a.classList.toggle("active",a.getAttribute("href")==="#"+en.target.id);
+        });
+      }
+    });
+  },{rootMargin:"-40% 0px -55% 0px"});
+  ["services","calculator","about","process","pricing","faq","contact"].forEach(function(id){
+    var s=document.getElementById(id);if(s)secIO.observe(s);
+  });
+
+  document.getElementById("year").textContent=new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
